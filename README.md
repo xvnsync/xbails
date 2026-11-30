@@ -965,10 +965,13 @@ client.ev.on('messages.upsert', ({ messages }) => {
 `content` accepts one of:
 - `{ theme: 'pink' }` — a named color preset (see `CHAT_THEME_COLOR_PRESETS`) or a built-in theme scheme name (eg. `'royal-blue'`, `'sunset-orange'`, `'royal-blue-tonal'`, `'sky-blue-minimal'`, etc.)
 - `{ bubble: 'royal-blue' }` — only the chat bubble color scheme, independent of wallpaper
+- `{ theme: 'wallpaper_bloom' }` or `{ stockWallpaper: 'wallpaper_hexagon_mercedes' }` — one of WhatsApp's own built-in stock wallpaper IDs (see `'example'` for the full list), `_001` suffix optional
+- `{ animatedWallpaper: 'aurora' }` — one of the built-in animated wallpapers: `'gradient'`, `'iridescent'`, `'aurora'`, `'lava-lamp'`
 - `{ theme: { url: './wallpaper.jpg' } }` or `{ theme: <Buffer> }` — a custom wallpaper image (GIF/video sources are automatically converted to a still JPEG frame)
 - `{ color: '#1e90ff' }` or `{ color: 'biru' }` — a solid background color instead of an image
+- `{ dimLevel: 0.2 }` — optional, combine with a wallpaper/stockWallpaper/animatedWallpaper to dim it (`0` = no dim, `1` = max dim)
 - `{ reset: true }` — resets the group back to the default theme
-- the string `'example'` / `'contoh'` — instead of applying anything, returns the full list of available theme/bubble presets and usage examples
+- the string `'example'` / `'contoh'` — instead of applying anything, returns the full list of available theme/bubble/stock-wallpaper/animated-wallpaper presets and usage examples
 
 ```javascript
 (async () => {
@@ -980,6 +983,12 @@ client.ev.on('messages.upsert', ({ messages }) => {
         theme: { url: 'https://example.com/wallpaper.jpg' },
         bubble: 'pink-tonal'
     });
+
+    // one of WhatsApp's own built-in stock wallpapers, dimmed a bit
+    await client.setThemeGroup(m.chat, { theme: 'wallpaper_bloom', dimLevel: 0.2 });
+
+    // an animated wallpaper
+    await client.setThemeGroup(m.chat, { animatedWallpaper: 'aurora', dimLevel: 0.2 });
 
     // solid color background
     await client.setThemeGroup(m.chat, { color: '#1e90ff' });

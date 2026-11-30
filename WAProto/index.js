@@ -104711,6 +104711,206 @@ export const proto = $root.proto = (() => {
             return ChatStockImageWallpaper;
         })();
 
+        Message.ChatAnimatedWallpaper = (function() {
+
+            /**
+             * Properties of a ChatAnimatedWallpaper.
+             * @memberof proto.Message
+             * @interface IChatAnimatedWallpaper
+             * @property {string|null} [animatedWallpaperId] ChatAnimatedWallpaper animatedWallpaperId
+             * @property {number|null} [dimLevel] ChatAnimatedWallpaper dimLevel
+             */
+
+            /**
+             * Constructs a new ChatAnimatedWallpaper.
+             * @memberof proto.Message
+             * @classdesc Represents a ChatAnimatedWallpaper.
+             * @implements IChatAnimatedWallpaper
+             * @constructor
+             * @param {proto.Message.IChatAnimatedWallpaper=} [properties] Properties to set
+             */
+            function ChatAnimatedWallpaper(properties) {
+                if (properties)
+                    for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null)
+                            this[keys[i]] = properties[keys[i]];
+            }
+
+            /**
+             * ChatAnimatedWallpaper animatedWallpaperId.
+             * @member {string|null|undefined} animatedWallpaperId
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @instance
+             */
+            ChatAnimatedWallpaper.prototype.animatedWallpaperId = null;
+
+            /**
+             * ChatAnimatedWallpaper dimLevel.
+             * @member {number|null|undefined} dimLevel
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @instance
+             */
+            ChatAnimatedWallpaper.prototype.dimLevel = null;
+
+            /**
+             * Creates a new ChatAnimatedWallpaper instance using the specified properties.
+             * @function create
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {proto.Message.IChatAnimatedWallpaper=} [properties] Properties to set
+             * @returns {proto.Message.ChatAnimatedWallpaper} ChatAnimatedWallpaper instance
+             */
+            ChatAnimatedWallpaper.create = function create(properties) {
+                return new ChatAnimatedWallpaper(properties);
+            };
+
+            /**
+             * Encodes the specified ChatAnimatedWallpaper message. Does not implicitly {@link proto.Message.ChatAnimatedWallpaper.verify|verify} messages.
+             * @function encode
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {proto.Message.IChatAnimatedWallpaper} message ChatAnimatedWallpaper message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            ChatAnimatedWallpaper.encode = function encode(message, writer) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (message.animatedWallpaperId != null && Object.hasOwnProperty.call(message, "animatedWallpaperId"))
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.animatedWallpaperId);
+                if (message.dimLevel != null && Object.hasOwnProperty.call(message, "dimLevel"))
+                    writer.uint32(/* id 2, wireType 5 =*/21).float(message.dimLevel);
+                return writer;
+            };
+
+            /**
+             * Decodes a ChatAnimatedWallpaper message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.Message.ChatAnimatedWallpaper} ChatAnimatedWallpaper
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            ChatAnimatedWallpaper.decode = function decode(reader, length, error) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                var end = length === undefined ? reader.len : reader.pos + length, message = new $root.proto.Message.ChatAnimatedWallpaper();
+                while (reader.pos < end) {
+                    var tag = reader.uint32();
+                    if (tag === error)
+                        break;
+                    switch (tag >>> 3) {
+                    case 1: {
+                            message.animatedWallpaperId = reader.string();
+                            break;
+                        }
+                    case 2: {
+                            message.dimLevel = reader.float();
+                            break;
+                        }
+                    default:
+                        reader.skipType(tag & 7);
+                        break;
+                    }
+                }
+                return message;
+            };
+
+            /**
+             * Verifies a ChatAnimatedWallpaper message.
+             * @function verify
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            ChatAnimatedWallpaper.verify = function verify(message) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (message.animatedWallpaperId != null && message.hasOwnProperty("animatedWallpaperId")) {
+                    if (!$util.isString(message.animatedWallpaperId))
+                        return "animatedWallpaperId: string expected";
+                }
+                if (message.dimLevel != null && message.hasOwnProperty("dimLevel")) {
+                    if (typeof message.dimLevel !== "number")
+                        return "dimLevel: number expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a ChatAnimatedWallpaper message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.Message.ChatAnimatedWallpaper} ChatAnimatedWallpaper
+             */
+            ChatAnimatedWallpaper.fromObject = function fromObject(object) {
+                if (object instanceof $root.proto.Message.ChatAnimatedWallpaper)
+                    return object;
+                var message = new $root.proto.Message.ChatAnimatedWallpaper();
+                if (object.animatedWallpaperId != null)
+                    message.animatedWallpaperId = String(object.animatedWallpaperId);
+                if (object.dimLevel != null)
+                    message.dimLevel = Number(object.dimLevel);
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a ChatAnimatedWallpaper message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {proto.Message.ChatAnimatedWallpaper} message ChatAnimatedWallpaper
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            ChatAnimatedWallpaper.toObject = function toObject(message, options) {
+                if (!options)
+                    options = {};
+                var object = {};
+                if (message.animatedWallpaperId != null && message.hasOwnProperty("animatedWallpaperId")) {
+                    object.animatedWallpaperId = message.animatedWallpaperId;
+                }
+                if (message.dimLevel != null && message.hasOwnProperty("dimLevel")) {
+                    object.dimLevel = message.dimLevel;
+                }
+                return object;
+            };
+
+            /**
+             * Converts this ChatAnimatedWallpaper to JSON.
+             * @function toJSON
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            ChatAnimatedWallpaper.prototype.toJSON = function toJSON() {
+                return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the default type url for ChatAnimatedWallpaper
+             * @function getTypeUrl
+             * @memberof proto.Message.ChatAnimatedWallpaper
+             * @static
+             * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns {string} The default type url
+             */
+            ChatAnimatedWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                if (typeUrlPrefix === undefined) {
+                    typeUrlPrefix = "type.googleapis.com";
+                }
+                return typeUrlPrefix + "/proto.Message.ChatAnimatedWallpaper";
+            };
+
+            return ChatAnimatedWallpaper;
+        })();
+
         Message.ChatThemeSetting = (function() {
 
             /**
@@ -104797,6 +104997,14 @@ export const proto = $root.proto = (() => {
              */
             ChatThemeSetting.prototype.customImage = null;
 
+            /**
+             * ChatThemeSetting animatedWallpaper.
+             * @member {proto.Message.IChatAnimatedWallpaper|null|undefined} animatedWallpaper
+             * @memberof proto.Message.ChatThemeSetting
+             * @instance
+             */
+            ChatThemeSetting.prototype.animatedWallpaper = null;
+
             // OneOf field names bound to virtual getters and setters
             var $oneOfFields;
 
@@ -104867,6 +105075,8 @@ export const proto = $root.proto = (() => {
                     $root.proto.Message.ChatStockImageWallpaper.encode(message.stockImage, writer.uint32(/* id 12, wireType 2 =*/98).fork()).ldelim();
                 if (message.customImage != null && Object.hasOwnProperty.call(message, "customImage"))
                     $root.proto.Message.ChatCustomImageWallpaper.encode(message.customImage, writer.uint32(/* id 13, wireType 2 =*/106).fork()).ldelim();
+                if (message.animatedWallpaper != null && Object.hasOwnProperty.call(message, "animatedWallpaper"))
+                    $root.proto.Message.ChatAnimatedWallpaper.encode(message.animatedWallpaper, writer.uint32(/* id 14, wireType 2 =*/114).fork()).ldelim();
                 return writer;
             };
 
@@ -104929,6 +105139,10 @@ export const proto = $root.proto = (() => {
                         }
                     case 13: {
                             message.customImage = $root.proto.Message.ChatCustomImageWallpaper.decode(reader, reader.uint32());
+                            break;
+                        }
+                    case 14: {
+                            message.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.decode(reader, reader.uint32());
                             break;
                         }
                     default:
@@ -105020,6 +105234,16 @@ export const proto = $root.proto = (() => {
                             return "customImage." + error;
                     }
                 }
+                if (message.animatedWallpaper != null && message.hasOwnProperty("animatedWallpaper")) {
+                    if (properties.wallpaper === 1)
+                        return "wallpaper: multiple values";
+                    properties.wallpaper = 1;
+                    {
+                        var error = $root.proto.Message.ChatAnimatedWallpaper.verify(message.animatedWallpaper);
+                        if (error)
+                            return "animatedWallpaper." + error;
+                    }
+                }
                 return null;
             };
 
@@ -105067,6 +105291,11 @@ export const proto = $root.proto = (() => {
                     if (typeof object.customImage !== "object")
                         throw TypeError(".proto.Message.ChatThemeSetting.customImage: object expected");
                     message.customImage = $root.proto.Message.ChatCustomImageWallpaper.fromObject(object.customImage);
+                }
+                if (object.animatedWallpaper != null) {
+                    if (typeof object.animatedWallpaper !== "object")
+                        throw TypeError(".proto.Message.ChatThemeSetting.animatedWallpaper: object expected");
+                    message.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.fromObject(object.animatedWallpaper);
                 }
                 return message;
             };
@@ -105121,6 +105350,11 @@ export const proto = $root.proto = (() => {
                     object.customImage = $root.proto.Message.ChatCustomImageWallpaper.toObject(message.customImage, options);
                     if (options.oneofs)
                         object.wallpaper = "customImage";
+                }
+                if (message.animatedWallpaper != null && message.hasOwnProperty("animatedWallpaper")) {
+                    object.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.toObject(message.animatedWallpaper, options);
+                    if (options.oneofs)
+                        object.wallpaper = "animatedWallpaper";
                 }
                 return object;
             };
