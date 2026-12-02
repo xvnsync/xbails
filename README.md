@@ -960,7 +960,7 @@ client.ev.on('messages.upsert', ({ messages }) => {
 
 ## setThemeGroup
 
-`client.setThemeGroup(jid, content, options)` changes a **group**'s chat theme — wallpaper, bubble color scheme, a named theme preset, a solid background color, or a reset back to the default. `jid` must be a group jid.
+`client.setThemeGroup(jid, content, options)` changes a **group**'s chat theme — wallpaper, bubble color scheme, a named theme preset, a solid background color, or a reset back to the default. `jid` must be a group jid. The `ChatThemeSetting` protocol message is relayed as a `mediatype="chat_theme"` media stanza (not a plain text stanza) — that's required for WhatsApp's own clients to actually pick up and apply the theme on the recipient side instead of silently ignoring it.
 
 `content` accepts one of:
 - `{ theme: 'pink' }` — a named color preset (see `CHAT_THEME_COLOR_PRESETS`) or a built-in theme scheme name (eg. `'royal-blue'`, `'sunset-orange'`, `'royal-blue-tonal'`, `'sky-blue-minimal'`, etc.)
