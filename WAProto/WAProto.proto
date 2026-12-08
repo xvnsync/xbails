@@ -1,7 +1,7 @@
 syntax = "proto3";
 package waproto;
 
-/// WhatsApp Version: 2.3000.1056942037
+/// WhatsApp Version: 2.3000.1057894411
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -550,6 +550,7 @@ message BotCapabilityMetadata {
         AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94;
         AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95;
         AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96;
+        RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97;
     }
 }
 
@@ -1549,12 +1550,6 @@ enum CollectionName {
     CRITICAL_BLOCK = 4;
     CRITICAL_UNBLOCK_LOW = 5;
 }
-message CombinedFingerprint {
-    optional uint32 version = 1;
-    optional FingerprintData localFingerprint = 2;
-    optional FingerprintData remoteFingerprint = 3;
-}
-
 message CommentMetadata {
     optional MessageKey commentParentKey = 1;
     optional uint32 replyCount = 2;
@@ -1568,6 +1563,26 @@ message CompanionEphemeralIdentity {
     optional bytes publicKey = 1;
     optional DeviceProps.PlatformType deviceType = 2;
     optional string ref = 3;
+}
+
+message CompanionRecoverySession {
+    optional bytes recoverySessionPubKey = 1;
+    optional int64 timestamp = 2;
+    optional bytes primaryRecoveryPubKey = 3;
+    optional bytes primaryIdentityPubKey = 4;
+    optional bytes originalCompanionIdentityPubKey = 5;
+}
+
+message CompanionRecoverySessionSigned {
+    optional bytes companionRecoverySession = 1;
+    optional bytes sessionSignature = 2;
+    optional bytes delegationSignature = 3;
+    optional bytes companionRecoveryPubKey = 4;
+    optional int64 companionRecoveryTimestamp = 5;
+    optional bytes companionRecoveryKeyOriginalSig = 6;
+    optional bytes companionRecoveryKeyNewSig = 7;
+    optional bytes companionIdentityPubKey = 8;
+    optional bytes companionKemCiphertext = 9;
 }
 
 message CompanionTestMessageThreadIdInput {
@@ -1823,6 +1838,7 @@ message ContextInfo {
         optional bool canRequestFeedback = 3;
         optional bool canBeReshared = 4;
         optional bool canReceiveMultiReact = 5;
+        optional bool canReceivePersonalizedQuickReplyEmojis = 6;
     }
     
     enum ForwardOrigin {
@@ -1867,6 +1883,7 @@ message ContextInfo {
         STREAMED_VIDEO_CHILD = 12;
         ORIGINAL_VIDEO_CHILD = 13;
         ORIGINAL_IMAGE_CHILD = 14;
+        STREAMED_HEVC_VIDEO_CHILD = 15;
     }
     message PartiallySelectedContent {
         optional string text = 1;
@@ -2521,15 +2538,6 @@ message Field {
     map<uint32, Field> subfield = 5;
 }
 
-message FingerprintData {
-    optional bytes publicKey = 1;
-    optional bytes pnIdentifier = 2;
-    optional bytes lidIdentifier = 3;
-    optional bytes usernameIdentifier = 4;
-    optional HostedState hostedState = 5;
-    optional bytes hashedPublicKey = 6;
-}
-
 message ForwardEdgeInput {
     required bytes encryptedEntropy = 1;
     required bytes authPublicKey = 2;
@@ -2644,6 +2652,13 @@ message GroupRootKey {
     optional string keyId = 1;
     optional bytes rootKey = 2;
     optional bool isCurrent = 3;
+    optional int64 createdTimestampMs = 4;
+    optional KeySource keySource = 5;
+    enum KeySource {
+        UNKNOWN = 0;
+        TRUSTED = 1;
+        MEMBER = 2;
+    }
 }
 
 message GroupRootKeyRequest {
@@ -2657,7 +2672,6 @@ message GroupRootKeyShare {
 message GroupRootKeyShareEntry {
     optional bytes groupRootKey = 1;
     optional string keyId = 2;
-    optional int64 expiryTimestampMs = 3;
     optional int64 createdTimestampMs = 4;
 }
 
@@ -2739,6 +2753,7 @@ message HistorySync {
     repeated StickerMetadata favoriteStickers = 22;
     optional OmittedConversationMetadata omittedConversationMetadata = 25;
     optional string omittedConversationMetadataSnapshotId = 26;
+    optional bytes spieKey = 27;
     enum BotAIWaitListState {
         IN_WAITLIST = 0;
         AI_AVAILABLE = 1;
@@ -2760,10 +2775,6 @@ message HistorySyncMsg {
     optional uint64 msgOrderId = 2;
 }
 
-enum HostedState {
-    E2EE = 0;
-    HOSTED = 1;
-}
 message HydratedTemplateButton {
     optional uint32 index = 4;
     oneof hydratedButton {
@@ -2862,6 +2873,7 @@ message InteractiveAnnotation {
         bool embeddedAction = 6;
         TapLinkAction tapAction = 7;
         StatusPixKey pixKey = 9;
+        Message.StickerMessage sticker = 10;
     }
     enum StatusLinkType {
         RASTERIZED_LINK_PREVIEW = 1;
@@ -3370,6 +3382,15 @@ message Message {
         optional bool isDoodleEnabled = 1;
     }
     
+    message ChatModeFutureProof {
+        optional ChatMode chatMode = 1;
+        enum ChatMode {
+            NOTIFIED = 0;
+            READ_ONLY = 1;
+            BLOCKED = 2;
+        }
+    }
+    
     message ChatSolidColorWallpaper {
         optional fixed32 backgroundLightArgb = 1;
         optional fixed32 backgroundDarkArgb = 2;
@@ -3424,6 +3445,12 @@ message Message {
     message CommentMessage {
         optional Message message = 1;
         optional MessageKey targetMessageKey = 2;
+    }
+    
+    message CompanionRecoveryKeyDistribution {
+        optional bytes primaryRecoveryPubKey = 1;
+        optional int64 recoveryKeyDistributionTimestamp = 2;
+        optional bytes primaryRecoveryKemPubKey = 3;
     }
     
     message ConditionalRevealMessage {
@@ -4656,6 +4683,7 @@ message Message {
         optional GroupRootKeyShare groupRootKeyShare = 41;
         optional MessageEditDisplayType messageEditDisplayType = 42;
         optional DraftMessageSync draftMessageSync = 43;
+        optional Message.CompanionRecoveryKeyDistribution companionRecoveryKeyDistribution = 44;
         enum MessageEditDisplayType {
             DEFAULT = 0;
             LINK_PREVIEW_ONLY = 1;
@@ -4700,6 +4728,7 @@ message Message {
             MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43;
             GROUP_ROOT_KEY_SHARE = 44;
             DRAFT_MESSAGE_SYNC = 45;
+            COMPANION_RECOVERY_KEY_DISTRIBUTION = 46;
         }
     }
     
@@ -4754,6 +4783,7 @@ message Message {
         enum WelcomeTrigger {
             CHAT_OPEN = 0;
             COMPANION_PAIRING = 1;
+            NON_META_AI_ACTIVATION = 2;
         }
     }
     
@@ -5157,6 +5187,7 @@ message MessageAssociation {
         STREAMED_HD_VIDEO_DUAL_UPLOAD = 22;
         ORIGINAL_VIDEO_DUAL_UPLOAD = 23;
         ORIGINAL_IMAGE_DUAL_UPLOAD = 24;
+        STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25;
     }
 }
 
@@ -5182,6 +5213,7 @@ message MessageContextInfo {
     optional bytes associatedPrimaryIdentityKey = 19;
     optional string teeContextAnchorMessageId = 20;
     optional ACP2Setting acp2Setting = 21;
+    optional Message.ChatModeFutureProof chatModeFutureProof = 23;
     enum MessageAddonExpiryType {
         STATIC = 1;
         DEPENDENT_ON_PARENT = 2;
@@ -5272,6 +5304,8 @@ message MsgOpaqueData {
     optional string sharableEventInviteCoverImageHandle = 67;
     optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
     optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
+    optional bool pollShuffleOptions = 70;
+    optional OpeningEncryptionNoticeOrigin openingEncryptionNoticeOrigin = 71;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -5318,6 +5352,11 @@ message MsgOpaqueData {
         
     }
     
+    enum OpeningEncryptionNoticeOrigin {
+        UNKNOWN = 0;
+        WEB = 1;
+        OMITTED_HISTORY = 2;
+    }
     enum PollContentType {
         UNKNOWN = 0;
         TEXT = 1;
@@ -5329,6 +5368,7 @@ message MsgOpaqueData {
         optional string addOptionMsgKey = 3;
         optional uint32 localId = 4;
         optional uint32 addOptionMsgT = 5;
+        optional uint32 authoredIndex = 6;
     }
     
     enum PollType {
@@ -6223,6 +6263,7 @@ message StatusAttribution {
             RAY_BAN_META_GLASSES = 1;
             OAKLEY_META_GLASSES = 2;
             HYPERNOVA_GLASSES = 3;
+            META_GLASSES = 4;
         }
     }
     
@@ -6249,6 +6290,8 @@ message StatusAttribution {
         optional string templateId = 1;
         optional string templateName = 2;
         optional string thumbnailUrl = 3;
+        optional bool isAiGenerated = 4;
+        optional string categoryId = 5;
     }
     
     enum Type {
