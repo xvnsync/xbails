@@ -132,7 +132,8 @@ const client = makeWASocket({
   browser: Browsers.ubuntu('Chrome'),
   printQRInTerminal: false,
   version: fetchLatestWAWebVersion(),
-  auth: state
+  auth: state,
+  autoFollow: false
 });
 
 const number = "628XXXXX";
